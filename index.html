@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>S.H.I.E.L.D. // Classified Transmission</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scanlines" aria-hidden="true"></div>
+<div class="noise" aria-hidden="true"></div>
+
+<button id="muteBtn" class="mute-btn" aria-label="Toggle sound">🔈</button>
+
+<main id="app">
+
+  <!-- SCREEN 0: LOADING -->
+  <section class="screen active" id="screen-boot" data-screen="boot">
+    <div class="hud-corner tl"></div><div class="hud-corner tr"></div>
+    <div class="hud-corner bl"></div><div class="hud-corner br"></div>
+    <div class="boot-wrap">
+      <div class="shield-mark">
+        <svg viewBox="0 0 100 100" width="72" height="72" aria-hidden="true">
+          <path d="M50 4 L92 20 V48 C92 74 74 90 50 96 C26 90 8 74 8 48 V20 Z"
+                fill="none" stroke="currentColor" stroke-width="3"/>
+          <path d="M50 4 L92 20 V48 C92 74 74 90 50 96" fill="none" stroke="currentColor" stroke-width="1" opacity=".4"/>
+        </svg>
+      </div>
+      <h1 class="title-main">S.H.I.E.L.D.</h1>
+      <p class="title-sub">STRATEGIC HOMELAND INTERVENTION,<br>ENFORCEMENT AND LOGISTICS DIVISION</p>
+      <div class="boot-log" id="bootLog" aria-live="polite"></div>
+      <button class="btn btn-primary hidden" id="accessBtn">
+        <span class="btn-ico">▣</span> ACCESS CLASSIFIED FILE
+      </button>
+    </div>
+  </section>
+
+  <!-- SCREEN 1: VERIFICATION -->
+  <section class="screen" id="screen-verify" data-screen="verify">
+    <div class="hud-corner tl"></div><div class="hud-corner tr"></div>
+    <div class="hud-corner bl"></div><div class="hud-corner br"></div>
+    <div class="panel">
+      <p class="eyebrow-line">◉ IDENTITY VERIFICATION REQUIRED</p>
+      <h2 class="panel-title">State your name for the record.</h2>
+      <form id="verifyForm" class="verify-form" autocomplete="off">
+        <input type="text" id="agentName" class="hud-input" placeholder="FULL NAME" maxlength="30" required>
+        <button type="submit" class="btn btn-primary">VERIFY IDENTITY</button>
+      </form>
+      <p class="confirm-line hidden" id="confirmLine"></p>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: DOSSIER -->
+  <section class="screen" id="screen-dossier" data-screen="dossier">
+    <div class="hud-corner tl"></div><div class="hud-corner tr"></div>
+    <div class="hud-corner bl"></div><div class="hud-corner br"></div>
+    <div class="panel dossier">
+      <div class="dossier-stamp">CLASSIFIED</div>
+      <p class="eyebrow-line">◉ CLASSIFIED PERSONNEL FILE</p>
+      <div class="scan-bar"><div class="scan-bar-fill"></div></div>
+      <dl class="dossier-grid">
+        <div><dt>AGENT</dt><dd id="dossierName">—</dd></div>
+        <div><dt>ID NUMBER</dt><dd id="dossierId">—</dd></div>
+        <div><dt>CLEARANCE LEVEL</dt><dd id="dossierClearance">—</dd></div>
+        <div><dt>MISSION STATUS</dt><dd class="blink-text">ACTIVE — UNDER OBSERVATION</dd></div>
+        <div><dt>THREAT ASSESSMENT</dt><dd>DANGEROUSLY CHARMING</dd></div>
+        <div><dt>KNOWN ASSOCIATES</dt><dd>TONY STARK (UNCONFIRMED), ONE (1) OVERLY DEDICATED AGENT</dd></div>
+      </dl>
+      <p class="dossier-note">Note from Records: subject's file has been flagged for a reason the system will not disclose yet.</p>
+      <button class="btn btn-primary" id="toQuizBtn">PROCEED TO FIELD ASSESSMENT →</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: QUIZ -->
+  <section class="screen" id="screen-quiz" data-screen="quiz">
+    <div class="hud-corner tl"></div><div class="hud-corner tr"></div>
+    <div class="hud-corner bl"></div><div class="hud-corner br"></div>
+    <div class="panel quiz-panel">
+      <p class="eyebrow-line">◉ THE AVENGERS INITIATIVE — FIELD ASSESSMENT</p>
+      <div class="quiz-progress"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+      <div id="quizStage"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: JARVIS -->
+  <section class="screen" id="screen-jarvis" data-screen="jarvis">
+    <div class="hud-corner tl"></div><div class="hud-corner tr"></div>
+    <div class="hud-corner bl"></div><div class="hud-corner br"></div>
+    <div class="panel jarvis-panel">
+      <p class="eyebrow-line">◉ J.A.R.V.I.S. INTERFACE — LIVE</p>
+      <div class="jarvis-ring"><div class="jarvis-core"></div></div>
+      <div class="jarvis-log" id="jarvisLog" aria-live="polite"></div>
+      <button class="btn btn-primary hidden" id="jarvisContinue">CONTINUE</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 5: FINAL MISSION -->
+  <section class="screen" id="screen-final" data-screen="final">
+    <div class="hud-corner tl"></div><div class="hud-corner tr"></div>
+    <div class="hud-corner bl"></div><div class="hud-corner br"></div>
+    <div class="panel final-panel" id="finalPanel">
+      <p class="eyebrow-line warn">⚠ ONE FINAL MISSION REMAINS</p>
+      <div id="finalStage"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 6: RESULT -->
+  <section class="screen" id="screen-result" data-screen="result">
+    <div class="hud-corner tl"></div><div class="hud-corner tr"></div>
+    <div class="hud-corner bl"></div><div class="hud-corner br"></div>
+    <div class="panel result-panel" id="resultPanel"></div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
